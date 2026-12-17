@@ -1,98 +1,131 @@
 # Low-Power 10T Full Adder
 
-## Project Overview
+![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
+![Python validation](https://img.shields.io/badge/validation-Python-blue.svg)
 
-This project focuses on the design and power optimization of a 10-transistor (10T) full adder for low-power VLSI applications.
+A Cadence Virtuoso case study on leakage-aware design and power reduction for a 1-bit 10-transistor CMOS full adder in a 45 nm CMOS process.
 
-The circuit was implemented and analyzed using Cadence Virtuoso with a 45 nm CMOS process. Different circuit-level techniques were investigated to reduce power dissipation and leakage while maintaining the functionality of the full adder.
+## Highlights
 
-## Objectives
+- 1-bit full adder with Sum and Carry outputs
+- Base 10T topology and implemented topology schematics
+- Cadence ADE L transient waveforms
+- Supply-voltage, process-corner, and channel-length optimization study
+- Reported average-power reduction from 29.58 µW to 7.099 µW
+- Machine-readable result summary and repository validation
 
-- Design and simulate a 10T full adder.
-- Analyze power dissipation in deep-submicron CMOS technology.
-- Investigate techniques for reducing leakage and overall power.
-- Evaluate the effect of supply voltage, process variation, and transistor channel length on power consumption.
+## Repository Map
 
-## Tools & Technologies
+| Path | Description |
+|---|---|
+| [`schematics/`](schematics/) | Base and implemented circuit schematics |
+| [`simulations/`](simulations/) | Transient-simulation waveform captures |
+| [`results/`](results/) | Power-measurement captures and machine-readable summary |
+| [`report/`](report/) | Mini-project report |
+| [`docs/`](docs/) | Reproduction and experimental-design notes |
+| [`scripts/`](scripts/) | Repository validation utilities |
 
-- Cadence Virtuoso
-- ADE L
-- 45 nm CMOS Technology
-- CMOS
-- Low-Power VLSI
-- Transistor-Level Circuit Design
-- Transient Simulation
+## Circuit and Simulation
 
-## Circuit Design
+The implementation uses inverter-based CMOS logic. The exact transistor netlist and Cadence library configuration are not present in this repository; both schematics are therefore the authoritative visual source of the implemented topology.
 
-The 10T full adder was implemented using CMOS inverter stages and evaluated through circuit-level simulations.
+### Base paper circuit
 
-### Base Paper Circuit
+![Base 10T full adder](schematics/base_10T_full_adder.png)
 
-![Base 10T Full Adder](schematics/base_10T_full_adder.png)
+### Implemented circuit
 
-### Implemented Circuit
+![Implemented 10T full adder](schematics/implemented_10T_full_adder.png)
 
-![Implemented 10T Full Adder](schematics/implemented_10T_full_adder.png)
+### Base waveform
 
-## Simulation
+![Base design waveform](simulations/base_10T_full_adder_waveform.png)
 
-Transient simulations were performed to verify the operation of the 10T full adder and analyze its electrical behavior.
+### Implemented waveform
 
-### Base Design Waveform
+![Implemented design waveform](simulations/implemented_10T_full_adder_waveform.png)
 
-![Base Waveform](simulations/base_10T_full_adder_waveform.png)
+## Truth Table
 
-### Implemented Design Waveform
+| A | B | Cin | Sum | Cout |
+|---|---|-----|-----|------|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 0 |
+| 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 1 | 1 |
 
-![Implemented Waveform](simulations/implemented_10T_full_adder_waveform.png)
+See [`docs/RESULTS.md`](docs/RESULTS.md) for the formulas and detailed interpretation.
 
-## Power Optimization Techniques
+## Optimization Study
 
-The following techniques were investigated:
+| Technique | Configuration investigated |
+|---|---|
+| Supply-voltage scaling | 2 V to 1 V |
+| Process variation | TT to SF model-library corner |
+| Channel-length scaling | 45 nm to 90 nm |
+| Combined optimization | Voltage scaling, process corner, and channel length applied together |
 
-### 1. Supply Voltage Scaling
-
-The supply voltage was reduced from **2 V to 1 V** to reduce power dissipation.
-
-### 2. Process Variation Analysis
-
-The model library was changed from **TT (Typical-Typical)** to **SF (Slow-Fast)** to study the effect of process variation.
-
-### 3. Transistor Channel Length Optimization
-
-The channel length of the MOSFETs was increased from **45 nm to 90 nm** to investigate its effect on leakage power.
-
-### 4. Combined Optimization
-
-The above three techniques were implemented together to obtain an optimized low-power configuration.
+These steps are reported in the project report and should be reproduced only with the same process PDK, circuit topology, stimulus pattern, and measurement interval.
 
 ## Results
 
-The base design achieved an average power of approximately:
+The base measurement was 14.79 µA at 2 V, giving:
 
-**29.58 µW**
+`P = VDD × Iavg = 2 V × 14.79 µA = 29.58 µW`
 
-After applying the combined optimization techniques, the power was reduced to:
+The combined optimized configuration reports 7.099 µW. Therefore:
 
-**7.099 µW**
+`(29.58 - 7.099) / 29.58 × 100 ≈ 76.0%`
 
-This corresponds to approximately **76% reduction in power** compared with the base design.
+| Configuration | VDD | Average current | Average power |
+|---|---:|---:|---:|
+| Base | 2 V | 14.790 µA | 29.580 µW |
+| Supply scaled | 1 V | 4.5945 µA | 4.5945 µW |
+| SF process corner | 2 V | 13.070 µA | 26.140 µW |
+| Channel length changed | 2 V | Not reported | Not reported |
+| Combined optimization | 1 V | Not reported | 7.099 µW |
 
-### Base Power
+Use the evidence image and report as the primary citations, and the CSV for machine-readable organization.
 
-![Base Power](results/base_paper_power.png)
+### Base power
 
-### Optimized Power
+![Base power result](results/base_paper_power.png)
 
-![Optimized Power](results/final_optimized_power.png)
+### Optimized power
 
-## Conclusion
+![Optimized power result](results/final_optimized_power.png)
 
-The project demonstrates the effectiveness of combining voltage scaling, process variation analysis, and transistor-level optimization for reducing power dissipation in a 10T full adder.
+## Report and Reproducibility
 
-The optimized design achieved a significant reduction in power consumption, demonstrating the potential of these techniques for low-power VLSI circuit design.
+- [Complete project report](report/10T_Full_Adder_Project_Report.pdf)
+- [Reproduction guide](docs/REPRODUCTION.md)
+- [Experimental results and limitations](docs/RESULTS.md)
+- [Machine-readable results](results/summary.csv)
 
-## Project Report
+For a Cadence workflow, add the exported `.sch`, `.cir`/`.net`, ADE state, PDK/technology-version details, testbench stimulus, and simulation script to the corresponding folders before publishing a fully reproducible implementation.
 
-[View the complete project report](report/10T_Full_Adder_Project_Report.pdf)
+## Validation
+
+The repository validator uses only the Python standard library and Pillow for PNG checks:
+
+```bash
+python scripts/validate_repo.py
+```
+
+It checks required files, image readability, result-summary consistency, truth-table values, and local Markdown links.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Please do not commit proprietary PDK data or Cadence license-protected files.
+
+## Citation
+
+See [CITATION.cff](CITATION.cff). Repository files preserve the project evidence available at the time of publication.
+
+## License
+
+Source, documentation, and supporting assets are released under the [MIT License](LICENSE), unless a specific file states otherwise.

@@ -1,0 +1,21 @@
+name: Bug report
+description: Report an implementation or reproducibility problem
+labels: ["bug"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Describe the incorrect behavior or missing information.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Simulation environment
+      description: Include simulator, PDK, voltage, corner, temperature, and configuration.
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Provide the smallest sequence needed to reproduce the result.

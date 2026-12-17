@@ -1,0 +1,34 @@
+# Cadence and EDA local files
+.cadence/
+.nfs*
+*.cdslck
+*.cdslck.*
+*.log
+*.op
+*.raw
+*.tr0
+*.trn
+*.rdata
+*.run
+*.tmp
+*/worklib/
+run/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build and export artifacts
+*.hspice
+*.spice
+build/
+dist/

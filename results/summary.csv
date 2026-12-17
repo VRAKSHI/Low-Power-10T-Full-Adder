@@ -1,0 +1,6 @@
+scenario,vdd_v,process_corner,length_nm,average_current_ua,average_power_uw,source,status
+base,2,TT,45,14.79,29.58,report and base power capture,reported
+supply_scaling,1,TT,45,4.5945,4.5945,project report,reported
+process_corner_sf,2,SF,45,13.07,26.14,project report,calculated power
+channel_length,2,TT,90,,,project report,not reported
+combined,1,SF,90,,7.099,project report and optimized power capture,reported

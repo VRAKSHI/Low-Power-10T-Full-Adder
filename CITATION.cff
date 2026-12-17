@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "Low-Power 10T Full Adder"
+authors:
+  - family-names: "V"
+    given-names: "Rakshitha"
+repository-code: "https://github.com/VRAKSHI/Low-Power-10T-Full-Adder"
+abstract: "A 45 nm CMOS 10-transistor full-adder design and power-optimization case study using Cadence Virtuoso."
+keywords:
+  - full adder
+  - 10T
+  - low power
+  - CMOS
+  - VLSI
+  - 45 nm
+license: MIT
